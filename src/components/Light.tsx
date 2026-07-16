@@ -1,20 +1,16 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
+import "../light.css"
 
 export default function ModoLight() {
-    const [light, setLight] = useState();
+    const [light, setLight] = useState(false);
 
-    useEffect(() => {
-        setLight(false)
-    })
-
-    const starLight = () => {
-        setLight(light)
-        console.log("Value: ", light);
+    const toggle = () => {
+        setLight(!light)
     }
     return (
-        <div className="color-scheme">
-            <button className="" onClick={starLight}> Ligar Light </button>
-        </div>
+        <main className={`page ${light ? "dark" : "light"}`}>
+            <button className="btn-mode" onClick={toggle}> Ligar Light </button>
+        </main>
     )
 
 }
